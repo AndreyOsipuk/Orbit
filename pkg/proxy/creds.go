@@ -210,6 +210,11 @@ func GetVKCreds(linkID string, captchaSolver CaptchaSolver, solvedCaptchaSID, so
 	// extension can stop the tunnel with a clear "re-login" message instead of
 	// spinning. Cookie auth never triggers captcha, so the savedToken1 /
 	// solvedCaptcha* retry parameters never apply here. See creds_vkcookie.go.
+	// Профиль qWDTT без хеша звонка: гостевой вход VK Teams (creds_teams.go).
+	if isTeamsLink(linkID) {
+		return getVKCredsViaTeams()
+	}
+
 	if cookieAuthEnabled.Load() {
 		// Cookie (VKAuth) path. This entry (no slot) serves slot 0 — used by the
 		// pre-bootstrap probe to seed slot 0. The pool's per-slot fetches go

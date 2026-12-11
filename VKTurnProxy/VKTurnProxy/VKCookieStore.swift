@@ -18,12 +18,12 @@ import Security
 /// NOT delete the cookie — only `delete()` (the Settings button / sign-out) does.
 enum VKCookieStore {
     /// Shared keychain access group. MUST match the `keychain-access-groups`
-    /// entitlement (`$(AppIdentifierPrefix)com.vkturnproxy.shared`) in BOTH
+    /// entitlement (`$(AppIdentifierPrefix)com.osipuk.orbit.shared`) in BOTH
     /// VKTurnProxy.entitlements and PacketTunnel.entitlements. There,
     /// `$(AppIdentifierPrefix)` expands at build time to the team id + "." —
-    /// i.e. "CDMQ33VFQC." (DEVELOPMENT_TEAM in project.yml) — so the
+    /// i.e. "VR6XJCV2JT." (DEVELOPMENT_TEAM in project.yml) — so the
     /// fully-qualified group below must stay in sync if the team ever changes.
-    private static let accessGroup = "CDMQ33VFQC.com.vkturnproxy.shared"
+    private static let accessGroup = "VR6XJCV2JT.com.osipuk.orbit.shared"
     private static let service = "com.vkturnproxy.vkauth"
     private static let account = "cookie"
 

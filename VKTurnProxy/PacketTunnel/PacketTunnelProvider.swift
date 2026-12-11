@@ -64,7 +64,7 @@ class PacketTunnelProvider: NEPacketTunnelProvider {
     // machinery still carries TURN IP, so current builds behave the same
     // whether serverAddress matches or not. After Step 4, excludedRoutes
     // is ignored and serverAddress becomes the only mechanism.
-    private static let sharedDefaultsSuiteName = "group.com.vkturnproxy.app"
+    private static let sharedDefaultsSuiteName = "group.com.osipuk.orbit"
     private static let turnServerIPKey = "lastTurnServerIP"
     private static let pendingProxyConfigName = "pending_proxy_config.json"
 

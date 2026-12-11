@@ -60,7 +60,7 @@ enum BackupManager {
     /// computes the path differently.
     private static var credsPoolURL: URL? {
         FileManager.default.containerURL(
-            forSecurityApplicationGroupIdentifier: "group.com.vkturnproxy.app"
+            forSecurityApplicationGroupIdentifier: "group.com.osipuk.orbit"
         )?.appendingPathComponent("creds-pool.json")
     }
 

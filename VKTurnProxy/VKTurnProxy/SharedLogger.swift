@@ -28,7 +28,7 @@ class SharedLogger {
         dateFormatter.locale = Locale(identifier: "en_US_POSIX")
 
         if let container = FileManager.default.containerURL(
-            forSecurityApplicationGroupIdentifier: "group.com.vkturnproxy.app"
+            forSecurityApplicationGroupIdentifier: "group.com.osipuk.orbit"
         ) {
             fileURL = container.appendingPathComponent("vpn.log")
         } else {

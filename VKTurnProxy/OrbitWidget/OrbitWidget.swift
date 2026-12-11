@@ -23,7 +23,7 @@ struct OrbitWidgetProvider: TimelineProvider {
     }
 
     private func readEntry() -> OrbitWidgetEntry {
-        let defaults = UserDefaults(suiteName: "group.com.vkturnproxy.app")
+        let defaults = UserDefaults(suiteName: "group.com.osipuk.orbit")
         let connected = defaults?.bool(forKey: "widgetConnected") ?? false
         let phase = defaults?.string(forKey: "widgetPhase") ?? ""
         return OrbitWidgetEntry(

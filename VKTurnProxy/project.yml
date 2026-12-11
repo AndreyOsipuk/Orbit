@@ -7,7 +7,7 @@ options:
 
 settings:
   base:
-    DEVELOPMENT_TEAM: CDMQ33VFQC
+    DEVELOPMENT_TEAM: VR6XJCV2JT
     CODE_SIGN_STYLE: Automatic
 
 targets:
@@ -65,7 +65,7 @@ targets:
         # Generator script: quick_link.py at repo root.
         CFBundleURLTypes:
           - CFBundleTypeRole: Editor
-            CFBundleURLName: com.lendic.orbit
+            CFBundleURLName: com.osipuk.orbit
             CFBundleURLSchemes:
               - vkturnproxy
               # amurcanov proxy-turn-vk-android compat. His server hands out
@@ -82,7 +82,7 @@ targets:
               - freeturn
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.lendic.orbit
+        PRODUCT_BUNDLE_IDENTIFIER: com.osipuk.orbit
         CODE_SIGN_ENTITLEMENTS: VKTurnProxy/VKTurnProxy.entitlements
         MARKETING_VERSION: "1.0"
         CURRENT_PROJECT_VERSION: 220
@@ -144,7 +144,7 @@ targets:
           NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).PacketTunnelProvider
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.lendic.orbit.tunnel
+        PRODUCT_BUNDLE_IDENTIFIER: com.osipuk.orbit.tunnel
         CODE_SIGN_ENTITLEMENTS: PacketTunnel/PacketTunnel.entitlements
         MARKETING_VERSION: "1.0"
         CURRENT_PROJECT_VERSION: 220

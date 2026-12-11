@@ -488,7 +488,9 @@ enum OrbitProfileStore {
             .flatMap { $0.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ? nil : $0 }
             ?? fallbackName
         let rawPeer = stringValue(in: object, keys: ["peer", "server", "host"]) ?? ""
-        let hashes = stringValue(in: object, keys: ["hashes", "vkHashes", "hash"]) ?? ""
+        // Без hashes - гостевой вход VK Teams (ядро: pkg/proxy/creds_teams.go).
+        let rawHashes = stringValue(in: object, keys: ["hashes", "vkHashes", "hash"]) ?? ""
+        let hashes = rawHashes.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ? "vkteams" : rawHashes
         let password = stringValue(in: object, keys: ["password", "pass"]) ?? ""
         let serverPort = intValue(in: object, keys: ["dtls_port", "server_port", "dtlsPort", "serverPort"])
             .flatMap { (1...65535).contains($0) ? $0 : nil }

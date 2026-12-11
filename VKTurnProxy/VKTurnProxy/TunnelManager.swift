@@ -330,7 +330,7 @@ class TunnelManager: ObservableObject {
                 // login WebView if missing/expired), push it into the main-app
                 // Go runtime, then do ONE cookie-probe to validate it + seed the
                 // first TURN cred. NO anonymous fallback (matches the Go side).
-                UserDefaults(suiteName: "group.com.vkturnproxy.app")?.removeObject(forKey: "vkauth_error")
+                UserDefaults(suiteName: "group.com.osipuk.orbit")?.removeObject(forKey: "vkauth_error")
                 connectPhase = "Проверка сессии VK…"
 
                 if !VKCookieStore.isValid() {
@@ -570,7 +570,7 @@ class TunnelManager: ObservableObject {
             //      pre-bootstrap somehow didn't run (defensive; normally we
             //      always have seeded.address here).
             //   3. The VPS peerAddress as last-resort fallback.
-            let shared = UserDefaults(suiteName: "group.com.vkturnproxy.app")
+            let shared = UserDefaults(suiteName: "group.com.osipuk.orbit")
             let savedTurnIP = shared?.string(forKey: "lastTurnServerIP") ?? ""
             // Parse host from seeded.address ("host:port" format).
             let seededHost: String = {
@@ -633,7 +633,7 @@ class TunnelManager: ObservableObject {
             let includeAll = true
 
             // Bundle ID of the embedded PacketTunnel.appex — MUST match after
-            // Sideloadly/AltStore re-sign. Hardcoding com.lendic.orbit.tunnel
+            // Sideloadly/AltStore re-sign. Hardcoding com.osipuk.orbit.tunnel
             // is a classic "waiting extension bootstrap forever" bug when the
             // tool renames the appex to <team>.<app>.tunnel but the protocol
             // still points at the old id (extension never launches).
@@ -658,9 +658,9 @@ class TunnelManager: ObservableObject {
             }
 
             connectPhase = "Запуск VPN…"
-            UserDefaults(suiteName: "group.com.vkturnproxy.app")?
+            UserDefaults(suiteName: "group.com.osipuk.orbit")?
                 .removeObject(forKey: "bootstrap_error")
-            UserDefaults(suiteName: "group.com.vkturnproxy.app")?
+            UserDefaults(suiteName: "group.com.osipuk.orbit")?
                 .set("main: preparing VPN profile (\(tunnelBundleID))", forKey: "bootstrap_progress")
 
             // Always save profile (simple + reliable). Skip-save was racing
@@ -706,7 +706,7 @@ class TunnelManager: ObservableObject {
             try await Task.sleep(nanoseconds: 350_000_000)
 
             connectPhase = "startVPNTunnel…"
-            UserDefaults(suiteName: "group.com.vkturnproxy.app")?
+            UserDefaults(suiteName: "group.com.osipuk.orbit")?
                 .set("main: calling startVPNTunnel", forKey: "bootstrap_progress")
 
             // Hand fresh config to the extension via options (Android-like:
@@ -740,7 +740,7 @@ class TunnelManager: ObservableObject {
             }
 
             connectPhase = "TURN + DTLS… 0с"
-            UserDefaults(suiteName: "group.com.vkturnproxy.app")?
+            UserDefaults(suiteName: "group.com.osipuk.orbit")?
                 .set("main: waiting extension bootstrap", forKey: "bootstrap_progress")
             startConnectWatchdog()
             startStatsPolling(reset: false)
@@ -757,9 +757,9 @@ class TunnelManager: ObservableObject {
 
     /// Reads the real Packet Tunnel extension bundle id from the embedded
     /// .appex. After Sideloadly/AltStore re-sign this often becomes
-    /// something other than com.lendic.orbit.tunnel.
+    /// something other than com.osipuk.orbit.tunnel.
     static func embeddedTunnelProviderBundleID() -> String {
-        let fallback = "com.lendic.orbit.tunnel"
+        let fallback = "com.osipuk.orbit.tunnel"
         guard let plugins = Bundle.main.builtInPlugInsURL else {
             SharedLogger.shared.log("[AppDebug] embeddedTunnelProviderBundleID: no PlugIns URL, fallback \(fallback)")
             return fallback
@@ -793,7 +793,7 @@ class TunnelManager: ObservableObject {
     @discardableResult
     private static func writePendingProxyConfig(_ json: String) -> Bool {
         guard let container = FileManager.default.containerURL(
-            forSecurityApplicationGroupIdentifier: "group.com.vkturnproxy.app"
+            forSecurityApplicationGroupIdentifier: "group.com.osipuk.orbit"
         ) else {
             SharedLogger.shared.log("[AppDebug] writePendingProxyConfig: no App Group container")
             return false
@@ -839,7 +839,7 @@ class TunnelManager: ObservableObject {
                 }
                 if self.status == .disconnected || self.status == .invalid {
                     if self.errorMessage == nil,
-                       let shared = UserDefaults(suiteName: "group.com.vkturnproxy.app"),
+                       let shared = UserDefaults(suiteName: "group.com.osipuk.orbit"),
                        let be = shared.string(forKey: "bootstrap_error"), !be.isEmpty {
                         self.errorMessage = be
                         shared.removeObject(forKey: "bootstrap_error")
@@ -849,7 +849,7 @@ class TunnelManager: ObservableObject {
                     return
                 }
 
-                let prog = UserDefaults(suiteName: "group.com.vkturnproxy.app")?
+                let prog = UserDefaults(suiteName: "group.com.osipuk.orbit")?
                     .string(forKey: "bootstrap_progress") ?? ""
                 if prog.hasPrefix("extension:") {
                     sawExtension = true
@@ -891,7 +891,7 @@ class TunnelManager: ObservableObject {
 
             SharedLogger.shared.log("[AppDebug] connect watchdog: still not connected after \(limitSec)s (status=\(self.status.rawValue)) — aborting")
             var msg = "Подключение зависло (\(limitSec)с). "
-            if let shared = UserDefaults(suiteName: "group.com.vkturnproxy.app"),
+            if let shared = UserDefaults(suiteName: "group.com.osipuk.orbit"),
                let be = shared.string(forKey: "bootstrap_error"), !be.isEmpty {
                 msg = be
                 shared.removeObject(forKey: "bootstrap_error")
@@ -921,13 +921,13 @@ class TunnelManager: ObservableObject {
                 let reply = data.flatMap { String(data: $0, encoding: .utf8) } ?? "(nil)"
                 SharedLogger.shared.log("[AppDebug] probeExtension: reply=\(reply)")
                 if reply == "pong" || reply.contains("ok") {
-                    UserDefaults(suiteName: "group.com.vkturnproxy.app")?
+                    UserDefaults(suiteName: "group.com.osipuk.orbit")?
                         .set("extension: ipc alive", forKey: "bootstrap_progress")
                 }
             }
         } catch {
             SharedLogger.shared.log("[AppDebug] probeExtension: send failed — \(error.localizedDescription)")
-            UserDefaults(suiteName: "group.com.vkturnproxy.app")?
+            UserDefaults(suiteName: "group.com.osipuk.orbit")?
                 .set("main: extension IPC failed (\(error.localizedDescription))", forKey: "bootstrap_progress")
         }
     }
@@ -985,7 +985,7 @@ class TunnelManager: ObservableObject {
     ///     Group `vpn.log` from the main-app process. The original
     ///     comment for this method claimed main-app has no direct
     ///     access; that's incorrect — both targets have the
-    ///     `group.com.vkturnproxy.app` App Group entitlement, and
+    ///     `group.com.osipuk.orbit` App Group entitlement, and
     ///     `[AppDebug]` lines from TunnelManager have always worked
     ///     this way. This path is critical during PRE-BOOTSTRAP
     ///     captcha (extension not yet running, sendProviderMessage
@@ -1339,11 +1339,11 @@ class TunnelManager: ObservableObject {
                     // If the extension self-stopped due to a rejected VKAuth
                     // cookie, it wrote the reason to the App Group before
                     // cancelling — surface it (and clear it so it shows once).
-                    if let shared = UserDefaults(suiteName: "group.com.vkturnproxy.app"),
+                    if let shared = UserDefaults(suiteName: "group.com.osipuk.orbit"),
                        let ae = shared.string(forKey: "vkauth_error"), !ae.isEmpty {
                         self.errorMessage = "Сессия VK отклонена или истекла. Войдите заново в Настройках."
                         shared.removeObject(forKey: "vkauth_error")
-                    } else if let shared = UserDefaults(suiteName: "group.com.vkturnproxy.app"),
+                    } else if let shared = UserDefaults(suiteName: "group.com.osipuk.orbit"),
                               let be = shared.string(forKey: "bootstrap_error"), !be.isEmpty {
                         // Bootstrap failed inside the extension (TURN/DTLS/GETCONF).
                         self.errorMessage = be
@@ -1361,7 +1361,7 @@ class TunnelManager: ObservableObject {
     }
 
     private func syncWidgetState() {
-        let suite = UserDefaults(suiteName: "group.com.vkturnproxy.app")
+        let suite = UserDefaults(suiteName: "group.com.osipuk.orbit")
         suite?.set(status == .connected, forKey: "widgetConnected")
         suite?.set(connectPhase, forKey: "widgetPhase")
     }
@@ -1728,7 +1728,7 @@ class TunnelManager: ObservableObject {
     /// config; a fresh install mints a new one so two devices never collide on
     /// amurcanov's server WG-peer pool. Generated lazily on first WRAP-A use.
     private func wrapADeviceID() -> String {
-        let suite = UserDefaults(suiteName: "group.com.vkturnproxy.app")
+        let suite = UserDefaults(suiteName: "group.com.osipuk.orbit")
         if let existing = suite?.string(forKey: "wrapADeviceID"), !existing.isEmpty {
             return existing
         }

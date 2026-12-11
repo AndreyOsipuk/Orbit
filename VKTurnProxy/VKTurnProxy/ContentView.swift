@@ -1586,6 +1586,13 @@ struct ContentView: View {
     private func performPendingURL() {
         guard let url = actionInbox.pendingURL else { return }
         actionInbox.pendingURL = nil
+        // qwdtt://sub?url=<https-подписка> - импорт подписки по ссылке (кнопка бота, devicectl)
+        if url.scheme?.lowercased() == "qwdtt", url.host?.lowercased() == "sub",
+           let sub = URLComponents(url: url, resolvingAgainstBaseURL: false)?
+               .queryItems?.first(where: { $0.name == "url" })?.value {
+            Task { @MainActor in await importRaw(sub, forcedKind: .subscription) }
+            return
+        }
         Task { @MainActor in await importRaw(url.absoluteString, forcedKind: nil) }
     }
 
